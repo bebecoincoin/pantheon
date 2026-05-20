@@ -2164,7 +2164,7 @@ def boot():
         ("[bold #00d4ff][ STEGO ][/bold #00d4ff]","Module stéganographie prêt"),
         ("[bold #ffd700][  WEB  ][/bold #ffd700]","Module web prêt"),
         ("[bold #ff6a00][  SYS  ][/bold #ff6a00]","Module audit système prêt"),
-        ("[bold green][ READY ][/bold green]",  f"[bold white]Pantheon v{VERSION} opérationnel — {sum(len(c['tools']) for c in CATEGORIES)} outils[/bold white]"),
+        ("[bold green][ READY ][/bold green]",  f"[bold white]Pantheon v{VERSION} — {sum(len(c['tools']) for c in CATEGORIES)} outils INTERACTIFS[/bold white]"),
     ]
     for tag, msg in boot_msgs:
         console.print(f"  {tag}  {msg}")
@@ -2343,9 +2343,9 @@ def bye():
 # ══════════════════════════════════════════════════════════════
 #  DISPATCH TABLE
 # ══════════════════════════════════════════════════════════════
-from pantheon_recipes import build_extra_modules, make_smart_handler, PANTHEON_LINKS
+from pantheon_engine import build_all_interactive_handlers
 
-# Modules fonctionnels (cross-platform)
+# Modules fonctionnels avances (implementations completes)
 FUNCTIONAL = {
     "1":   mod_ip_recon,
     "3":   mod_dns,
@@ -2384,17 +2384,9 @@ _ctx = {
     "run_cmd": run_cmd, "IS_LINUX": IS_LINUX, "IS_WINDOWS": IS_WINDOWS,
     "VERSION": VERSION,
 }
-DISPATCH.update(build_extra_modules(_ctx))
 
-# Handlers intelligents pour tous les autres outils (aide + commandes + lien)
-for cat in CATEGORIES:
-    for num, label in cat["tools"]:
-        key = str(num)
-        if key not in DISPATCH:
-            DISPATCH[key] = make_smart_handler(
-                num, label, cat["id"], cat["name"], cat["color"],
-                DISPATCH, console, press_enter, clear, info, ok, warn,
-            )
+# Tous les autres outils = moteur interactif universel (100% interactif)
+DISPATCH.update(build_all_interactive_handlers(CATEGORIES, _ctx, set(FUNCTIONAL.keys())))
 
 # Navigation catégories
 DISPATCH["/"]      = search_menu

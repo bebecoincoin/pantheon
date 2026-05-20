@@ -22,10 +22,11 @@ Linux · Windows · macOS · Python 3.10+
 - Stéganographie, forensics, CTF, threat intel, DevSecOps
 - Rapports HTML exportés dans `pantheon_reports/`
 
-| Type | Nombre | Détail |
-|------|--------|--------|
-| **Outils interactifs** | ~40 | Scan, hash, DNS, stégo, JWT, etc. |
-| **Aide intelligente** | ~960 | Commandes, liens, redirection vers outils actifs |
+| Type | Détail |
+|------|--------|
+| **1000+ outils** | **100% interactifs** — prompts, scans, analyses, commandes |
+| **25 modules avancés** | IP recon, port scan, stégo, rapport HTML, etc. |
+| **Moteur universel** | Chaque numéro lance une vraie session (OSINT, crypto, web, CTF…) |
 
 > **Usage légal uniquement** — tests sur systèmes que vous possédez ou avec autorisation écrite.
 
@@ -102,7 +103,7 @@ python3 pantheon.py
 | 683 | Rapport global HTML |
 | 688 | Check dépendances |
 
-Les autres numéros affichent **commandes**, **liens** et peuvent **rediriger** vers un outil actif.
+Les autres numéros lancent le **moteur interactif** : saisie cible/URL/fichier, résultats immédiats, exécution de commandes (avec confirmation).
 
 ---
 
@@ -111,7 +112,8 @@ Les autres numéros affichent **commandes**, **liens** et peuvent **rediriger** 
 ```
 Pantheon/
 ├── pantheon.py          # Application principale
-├── pantheon_recipes.py  # Aide intelligente + modules extra
+├── pantheon_engine.py   # Moteur interactif universel (1000+ outils)
+├── pantheon_recipes.py  # (legacy helpers)
 ├── requirements.txt
 ├── pantheon_reports/    # Rapports HTML (genere, gitignore)
 └── README.md
