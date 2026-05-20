@@ -1,34 +1,31 @@
 <div align="center">
 
-# PANTHEON v6
+# PANTHEON Lite
 
-**Framework TUI de cybersécurité et intelligence — 1000+ outils**
+**Boite a outils cybersécurité — compacte, claire, Windows & Linux**
 
-Linux · Windows · macOS · Python 3.10+
-
-[![License: MIT](LICENSE)](LICENSE)
-
-[Installation](#installation) · [Lancer](#lancer) · [Outils](#outils) · [GitHub](https://github.com/bebecoincoin/Pantheon)
+Python 3.10+ · MIT · [github.com/bebecoincoin/Pantheon](https://github.com/bebecoincoin/Pantheon)
 
 </div>
 
 ---
 
-## Présentation
+## Presentation
 
-**Pantheon** est une interface terminal (Rich TUI) regroupant plus de **1000 modules** :
+Pantheon **Lite** remplace la version 1000+ outils par **8 categories** et **37 modules interactifs** :
 
-- OSINT, réseau, audit système, web, crypto, mots de passe
-- Stéganographie, forensics, CTF, threat intel, DevSecOps
-- Rapports HTML exportés dans `pantheon_reports/`
+| # | Categorie | Outils |
+|---|-----------|--------|
+| 1 | **OSINT** | IP/GeoIP, DNS, WHOIS, sous-domaines, crt.sh |
+| 2 | **Reseau** | Scan ports, traceroute, interfaces, connexions, CIDR |
+| 3 | **Web** | Headers HTTP, robots.txt, SSL, JWT, methodes |
+| 4 | **Crypto** | Hash, fichier, Base64, ROT, mot de passe |
+| 5 | **Steganographie** | Analyse, LSB encode/decode, binwalk |
+| 6 | **Forensics** | Metadata, strings, logs, fichiers recents, hash |
+| 7 | **Systeme** | Audit OS, processus, SUID, ports, env |
+| 8 | **Utilitaires** | Dependances, rapport HTML |
 
-| Type | Détail |
-|------|--------|
-| **1000+ outils** | **100% interactifs** — prompts, scans, analyses, commandes |
-| **25 modules avancés** | IP recon, port scan, stégo, rapport HTML, etc. |
-| **Moteur universel** | Chaque numéro lance une vraie session (OSINT, crypto, web, CTF…) |
-
-> **Usage légal uniquement** — tests sur systèmes que vous possédez ou avec autorisation écrite.
+> **Usage legal uniquement** — systemes que vous possedez ou autorisation ecrite.
 
 ---
 
@@ -42,118 +39,105 @@ cd Pantheon
 python3 -m pip install -r requirements.txt
 ```
 
-Outils système recommandés (optionnel, pour modules réseau/DNS) :
+Outils systeme optionnels :
 
 ```bash
 # Fedora
-sudo dnf install -y nmap bind-utils whois curl openssl traceroute binutils file
+sudo dnf install -y nmap bind-utils whois curl openssl binutils file
 
 # Debian/Ubuntu
-sudo apt install -y nmap dnsutils whois curl openssl traceroute binutils file
+sudo apt install -y nmap dnsutils whois curl openssl binutils file
 ```
 
-### Windows
+### Windows 10 / 11
 
 ```powershell
 winget install Python.Python.3.12
+git clone https://github.com/bebecoincoin/Pantheon.git
+cd Pantheon
 pip install -r requirements.txt
 ```
+
+Optionnel : `winget install Insecure.Nmap` pour le scan avance.
 
 ---
 
 ## Lancer
 
 ```bash
-cd Pantheon
+# Linux / macOS
 python3 pantheon.py
+
+# Windows
+python pantheon.py
 ```
 
 ### Navigation
 
-| Touche | Action |
-|--------|--------|
-| `1`–`1024` | Numéro d'outil |
-| `osint`, `net`, `sys`… | Voir une catégorie |
-| `/` ou `search` | Recherche |
-| `688` | Vérifier les dépendances |
-| `683` | Rapport complet |
-| `q` | Quitter |
+```
+Menu principal → choisir categorie 1-8
+Sous-menu     → choisir outil 1-5
+0             → retour / quitter
+```
+
+Exemple : `1` → `1` = recon IP/domaine avec GeoIP.
 
 ---
 
-## Outils interactifs principaux
-
-| ID | Module |
-|----|--------|
-| 1 | IP / domaine recon + GeoIP |
-| 3 | DNS lookup |
-| 4 | WHOIS |
-| 5 | Sous-domaines |
-| 9 | Headers HTTP |
-| 10 | SSL / certificats |
-| 61 | Port scan TCP |
-| 64 | Traceroute |
-| 67–68 | Interfaces / connexions |
-| 121 | Audit OS |
-| 191 | JWT decoder |
-| 231–241 | Hash, Base64, ROT |
-| 291–296 | Mots de passe |
-| 326–329 | Stéganographie |
-| 671 | CIDR calculator |
-| 683 | Rapport global HTML |
-| 688 | Check dépendances |
-
-Les autres numéros lancent le **moteur interactif** : saisie cible/URL/fichier, résultats immédiats, exécution de commandes (avec confirmation).
-
----
-
-## Structure du dépôt
+## Captures menu
 
 ```
-Pantheon/
-├── pantheon.py          # Application principale
-├── pantheon_engine.py   # Moteur interactif universel (1000+ outils)
-├── pantheon_recipes.py  # (legacy helpers)
-├── requirements.txt
-├── pantheon_reports/    # Rapports HTML (genere, gitignore)
-└── README.md
+┌─────────────────────────────────────┐
+│  PANTHEON Lite v6.1-lite — Athena   │
+└─────────────────────────────────────┘
+
+ Cat.  Module           Outils
+  1    OSINT               5
+  2    RESEAU              5
+  3    WEB                 5
+  4    CRYPTO              5
+  5    STEGANOGRAPHIE      4
+  6    FORENSICS           5
+  7    SYSTEME             5
+  8    UTILITAIRES         2
 ```
 
 ---
 
 ## Rapports
 
-Chaque scan peut générer un rapport HTML dans :
-
-```
-./pantheon_reports/pantheon_CIBLE_YYYYMMDD_HHMMSS.html
-```
-
-Ouvrez le fichier dans un navigateur.
+Les rapports HTML sont dans `./pantheon_reports/` (outil **8 → 2**).
 
 ---
 
-## Publier sur GitHub
+## Structure
 
-```bash
-cd Pantheon
-git init -b main
-git add .
-git commit -m "Pantheon v6.0.0"
-git remote add origin git@github.com:bebecoincoin/Pantheon.git
-git push -u origin main
 ```
+Pantheon/
+├── pantheon.py       # Application complete (~900 lignes)
+├── requirements.txt
+├── install.sh        # Linux
+├── README.md
+└── LICENSE
+```
+
+---
+
+## Depannage
+
+| Probleme | Solution |
+|----------|----------|
+| `whois` manquant | `sudo dnf install whois` |
+| `strings` manquant | `sudo dnf install binutils` |
+| Stégo LSB | `pip install pillow` |
+| Couleurs Windows | Lancez dans Windows Terminal |
+
+Verifiez tout avec : **Categorie 8 → 1** (dependances).
 
 ---
 
 ## Auteur
 
-**Athena** — [Trading Pro](https://github.com/bebecoincoin/Trading-Pro) · [Site](https://trading-pro-e3u.pages.dev/)
+**Athena** — [Trading Pro](https://github.com/bebecoincoin/Trading-Pro)
 
----
-
-## Disclaimer
-
-Outil **éducatif et défensif**. L'auteur décline toute responsabilité en cas d'usage non autorisé.
-
-Licence : [MIT](LICENSE)
+Licence [MIT](LICENSE)
