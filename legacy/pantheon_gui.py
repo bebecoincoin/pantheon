@@ -125,7 +125,7 @@ class PantheonApp(ctk.CTk):
         panel = ctk.CTkFrame(center, fg_color=BG2, corner_radius=8)
         panel.grid(row=2, column=0, sticky="nsew", padx=16, pady=(4, 12))
         panel.grid_columnconfigure(0, weight=1)
-        panel.grid_rowconfigure(2, weight=1)
+        panel.grid_rowconfigure(3, weight=1)
 
         self.tool_label = ctk.CTkLabel(
             panel, text="", font=ctk.CTkFont(family=FONT, size=14, weight="bold"),
@@ -138,7 +138,7 @@ class PantheonApp(ctk.CTk):
         self.fields_frame.grid_columnconfigure(1, weight=1)
 
         btn_row = ctk.CTkFrame(panel, fg_color="transparent")
-        btn_row.grid(row=1, column=0, sticky="e", padx=12, pady=4)
+        btn_row.grid(row=2, column=0, sticky="e", padx=12, pady=(0, 4))
         self.run_btn = ctk.CTkButton(
             btn_row, text="▶  Executer", width=140, height=36,
             font=ctk.CTkFont(family=FONT, size=13, weight="bold"),
@@ -152,7 +152,7 @@ class PantheonApp(ctk.CTk):
             fg_color="#060910", text_color="#a8ffb8", corner_radius=6,
             wrap="word",
         )
-        self.output.grid(row=2, column=0, sticky="nsew", padx=12, pady=(8, 12))
+        self.output.grid(row=3, column=0, sticky="nsew", padx=12, pady=(4, 12))
 
         # Status bar
         self.status = ctk.CTkLabel(

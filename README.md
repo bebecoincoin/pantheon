@@ -1,80 +1,78 @@
 <div align="center">
 
-# PANTHEON
+<img src="src/assets/logo.png" width="100" alt="Pantheon" />
 
-**Application desktop de cybersécurité — Windows & Linux**
+# Pantheon
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+**Boîte à outils cybersécurité professionnelle — Windows & Linux**
+
+[![License: MIT](LICENSE)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-green)](https://github.com/bebecoincoin/Pantheon)
+[![Electron](https://img.shields.io/badge/Electron-33-47848F)](https://www.electronjs.org/)
+
+**Site :** [pantheon-cyber.pages.dev](https://pantheon-cyber.pages.dev) · [GitHub](https://github.com/bebecoincoin/Pantheon) · [Releases](https://github.com/bebecoincoin/Pantheon/releases)
 
 </div>
 
 ---
 
-## Presentation
+## Présentation
 
-**Pantheon** est une **application graphique** (CustomTkinter) avec 8 modules et 37 outils interactifs :
+**Pantheon** est une application desktop **Electron + React** avec **50+ outils** cybersécurité :
 
 | Module | Outils |
 |--------|--------|
-| OSINT | IP/GeoIP, DNS, WHOIS, sous-domaines, crt.sh |
-| Reseau | Scan ports, traceroute, interfaces, connexions, CIDR |
-| Web | Headers, robots.txt, SSL, JWT, methodes HTTP |
-| Crypto | Hash, Base64, ROT, mots de passe |
-| Steganographie | Analyse, LSB encode/decode, binwalk |
-| Forensics | Metadata, strings, logs, fichiers recents |
-| Systeme | Audit OS, processus, SUID, ports, env |
-| Utilitaires | Dependances, rapport HTML |
+| **Hardware** | CPU, RAM, GPU, disques, USB, PCI, DMI, capteurs |
+| **Image Lab** | Upload image → stégano, LSB, entropie, EXIF, binwalk |
+| **OSINT** | IP/GeoIP, WHOIS, DNS, crt.sh, email/MX, MAC OUI |
+| **Réseau** | Scan ports, ping, traceroute, CIDR |
+| **Web / Crypto** | Headers, SSL, JWT, hash, Base64, UUID |
+| **Forensics** | Hex dump, strings, metadata, logs |
+| **Outils rapides** | IP publique, timestamp, User-Agent, mots de passe |
 
-> Usage **legal uniquement** — systemes autorises.
+> Pas de rapports HTML — résultats dans l'app + export TXT. Usage **légal uniquement**.
 
 ---
 
-## Installation
+## Téléchargement
 
-### Linux (Fedora / Debian)
+| Plateforme | Fichier |
+|------------|---------|
+| **Linux** | [Pantheon-1.0.0.AppImage](https://github.com/bebecoincoin/Pantheon/releases/download/v1.0.0/Pantheon-1.0.0.AppImage) |
+| **Windows** | [Pantheon-Windows-1.0.0.zip](https://github.com/bebecoincoin/Pantheon/releases/download/v1.0.0/Pantheon-Windows-1.0.0.zip) |
+
+---
+
+## Installation & développement
 
 ```bash
 git clone https://github.com/bebecoincoin/Pantheon.git
 cd Pantheon
-python3 -m pip install -r requirements.txt
-python3 pantheon.py
+npm install
+npm run dev
 ```
-
-Sur Fedora, installez aussi Tk si besoin :
 
 ```bash
-sudo dnf install python3-tkinter
-sudo dnf install -y nmap bind-utils whois curl openssl binutils file
+# Build AppImage
+npm run package:linux
 ```
 
-### Windows 10 / 11
+### Outils système recommandés (Fedora)
 
-```powershell
-winget install Python.Python.3.12
-git clone https://github.com/bebecoincoin/Pantheon.git
-cd Pantheon
-pip install -r requirements.txt
-python pantheon.py
+```bash
+sudo dnf install -y whois bind-utils curl openssl binutils file usbutils pciutils lm_sensors exiftool
 ```
 
 ---
 
-## Lancer l'application
+## Site web
+
+Le dossier `website/` contient la page de téléchargement. Déployez sur Cloudflare Pages :
 
 ```bash
-python3 pantheon.py          # Interface graphique (defaut)
-python3 pantheon.py --cli    # Mode terminal
-python3 pantheon_gui.py      # GUI directement
+# Root directory: website/
+# Build command: (aucun)
 ```
-
-### Interface
-
-1. Choisis une **categorie** dans la barre de gauche
-2. Choisis un **outil** en haut au centre
-3. Remplis les champs (ou parcours fichier avec **...**)
-4. Clique **Executer** — resultat dans la zone verte
 
 ---
 
@@ -82,26 +80,12 @@ python3 pantheon_gui.py      # GUI directement
 
 ```
 Pantheon/
-├── pantheon.py        # Lanceur (GUI par defaut)
-├── pantheon_gui.py    # Application graphique
-├── pantheon_core.py   # Logique metier
-├── pantheon_cli.py    # Mode terminal
-├── requirements.txt
-└── pantheon_reports/  # Rapports HTML
+├── electron/       # Backend (hardware, OSINT, image analysis…)
+├── src/            # Interface React
+├── website/        # Site de téléchargement
+├── legacy/         # Version Python CustomTkinter
+└── build/          # Icône app
 ```
-
----
-
-## Depannage
-
-| Probleme | Solution |
-|----------|----------|
-| GUI ne s'ouvre pas | `pip install customtkinter` |
-| `_tkinter` manquant (Linux) | `sudo dnf install python3-tkinter` |
-| whois manquant | `sudo dnf install whois` |
-| Stégo LSB | `pip install pillow` |
-
-Secours : `python3 pantheon.py --cli`
 
 ---
 

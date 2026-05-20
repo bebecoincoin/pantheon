@@ -6,6 +6,12 @@ __pycache__/
 venv/
 env/
 
+# Node / Electron
+node_modules/
+dist/
+dist-electron/
+release/
+
 # Pantheon session
 pantheon_reports/
 *.log

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pantheon — Boîte à outils cybersécurité professionnelle. OSINT, stéganographie, hardware, forensics. Linux & Windows." />
+  <meta name="theme-color" content="#050a0e" />
+  <title>Pantheon — Cybersecurity Toolkit</title>
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="Pantheon" width="44" height="44" />
+        <span>Pan<span class="pro">theon</span></span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#features">Fonctionnalités</a></li>
+          <li><a href="#image-lab">Image Lab</a></li>
+          <li><a href="#download">Télécharger</a></li>
+          <li><a href="#install">Installation</a></li>
+        </ul>
+      </nav>
+      <a href="#download" class="btn btn-primary">Télécharger</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <img src="assets/logo.png" alt="" class="hero-logo" width="120" height="120" />
+      <div class="badges">
+        <span class="badge">Open Source</span>
+        <span class="badge">50+ Outils</span>
+        <span class="badge">v<span data-version>1.0.0</span></span>
+      </div>
+      <h1>Votre arsenal <span class="grad">cybersécurité</span><br />dans une seule app.</h1>
+      <p>OSINT, réseau, stéganographie, forensics, hardware — interface pro Electron, résultats en direct, export TXT.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary" data-dl="appimage">AppImage Linux</a>
+        <a href="#" class="btn btn-ghost" data-dl="windows">Windows (.exe)</a>
+        <a href="#" class="btn btn-ghost" data-repo target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <section id="features" class="wrap">
+      <div class="section-title">
+        <h2>Fonctionnalités</h2>
+        <p>Tout ce qu'il faut pour la recon, l'analyse et le diagnostic.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon">🖥</div>
+          <h3>Hardware & Composants</h3>
+          <p>CPU, RAM, GPU, disques, USB, PCI, DMI, capteurs et batterie.</p>
+        </article>
+        <article class="feature" id="image-lab">
+          <div class="feature-icon">🔬</div>
+          <h3>Image Lab — Stégano</h3>
+          <p>Upload d'image → métadonnées, entropie, LSB, chunks PNG, binwalk, strings cachées.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">🔍</div>
+          <h3>OSINT</h3>
+          <p>IP/GeoIP, WHOIS, DNS, crt.sh, sous-domaines, email/MX, lookup MAC.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">🌐</div>
+          <h3>Réseau</h3>
+          <p>Scan ports, ping, traceroute, connexions actives, calculateur CIDR.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">🔐</div>
+          <h3>Crypto & Web</h3>
+          <p>Hash, Base64, JWT, SSL/TLS, headers HTTP, redirections.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3>Outils rapides</h3>
+          <p>IP publique, timestamp, UUID, User-Agent, générateur de mots de passe.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="download" class="wrap">
+      <div class="section-title">
+        <h2>Télécharger</h2>
+        <p>Gratuit — Linux & Windows</p>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <h3>🐧 Linux</h3>
+          <p>AppImage portable — Fedora, Ubuntu, Debian…</p>
+          <a href="#" class="btn btn-primary" data-dl="appimage">Pantheon-1.0.0.AppImage</a>
+        </div>
+        <div class="dl-card">
+          <h3>🪟 Windows</h3>
+          <p>ZIP portable — extraire et lancer Pantheon.exe</p>
+          <a href="#" class="btn btn-ghost" data-dl="windows">Pantheon-Windows-1.0.0.zip</a>
+        </div>
+        <div class="dl-card">
+          <h3>💻 Source</h3>
+          <p>Clone, build, contribue sur GitHub</p>
+          <a href="#" class="btn btn-ghost" data-repo target="_blank" rel="noopener">Voir le repo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="wrap install">
+      <div class="section-title">
+        <h2>Installation</h2>
+        <p>Linux AppImage</p>
+      </div>
+      <pre>wget -O Pantheon-1.0.0.AppImage \
+  https://github.com/bebecoincoin/Pantheon/releases/download/v1.0.0/Pantheon-1.0.0.AppImage
+chmod +x Pantheon-1.0.0.AppImage
+./Pantheon-1.0.0.AppImage</pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Pantheon v1.0 — par <strong>Athena</strong> · MIT License</p>
+      <p style="margin-top:8px"><a href="#" data-repo target="_blank" rel="noopener">github.com/bebecoincoin/Pantheon</a></p>
+    </div>
+  </footer>
+</body>
+</html>

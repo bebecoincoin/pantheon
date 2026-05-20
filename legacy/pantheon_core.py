@@ -530,30 +530,6 @@ def exec_ut_deps(p: dict) -> str:
     return fmt(rows, f"Dependances ({OS_NAME})")
 
 
-def exec_ut_report(p: dict) -> str:
-    target = p.get("target", "").strip()
-    ip = resolve(target)
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    path = REPORT_DIR / f"report_{ts}.html"
-    geo = {}
-    try:
-        with urllib.request.urlopen(f"http://ip-api.com/json/{ip}", timeout=8) as r:
-            geo = json.loads(r.read().decode())
-    except Exception:
-        pass
-    ports = scan_ports(ip, [22, 80, 443, 8080])
-    html = f"<!DOCTYPE html><html><head><meta charset=utf-8><title>{target}</title></head><body>"
-    html += f"<h1>Report {target}</h1><p>IP: {ip}</p><ul>"
-    for k in ("country", "city", "isp"):
-        if geo.get(k):
-            html += f"<li>{k}: {geo[k]}</li>"
-    for port, b in ports:
-        html += f"<li>Port {port}: {b}</li>"
-    html += "</ul></body></html>"
-    path.write_text(html, encoding="utf-8")
-    return f"Rapport HTML sauve:\n{path}"
-
-
 EXECUTORS: Dict[str, Callable[[dict], str]] = {
     "osint_ip": exec_osint_ip, "osint_dns": exec_osint_dns, "osint_whois": exec_osint_whois,
     "osint_sub": exec_osint_sub, "osint_crt": exec_osint_crt,
@@ -568,7 +544,7 @@ EXECUTORS: Dict[str, Callable[[dict], str]] = {
     "fo_rec": exec_fo_rec, "fo_hash": exec_fo_hash,
     "sy_audit": exec_sy_audit, "sy_ps": exec_sy_ps, "sy_suid": exec_sy_suid,
     "sy_ports": exec_sy_ports, "sy_env": exec_sy_env,
-    "ut_deps": exec_ut_deps, "ut_report": exec_ut_report,
+    "ut_deps": exec_ut_deps,
 }
 
 # Input field: (key, label, placeholder, type: entry|file|combo, combo_values?)
@@ -649,7 +625,6 @@ CATEGORIES: List[dict] = [
     ]},
     {"id": "utils", "name": "Utilitaires", "icon": "🛠", "color": "#888888", "tools": [
         {"key": "ut_deps", "label": "Verifier dependances", "fields": []},
-        {"key": "ut_report", "label": "Rapport HTML", "fields": [("target", "IP / Domaine", "8.8.8.8", "entry", None)]},
     ]},
 ]
 
