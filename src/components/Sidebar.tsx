@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
-import logoUrl from '@/assets/logo.png';
+import AppLogo from '@/components/AppLogo';
 import {
   LayoutDashboard,
   Cpu,
@@ -15,6 +15,7 @@ import {
   Settings,
   Zap,
   ScanEye,
+  Heart,
 } from 'lucide-react';
 
 const categories = [
@@ -32,32 +33,24 @@ const categories = [
   { to: '/category/system', label: 'Système', icon: Terminal },
   { to: '/category/utils', label: 'Utilitaires', icon: Wrench },
   { divider: true },
+  { to: '/creator', label: 'Créateur', icon: Heart, highlight: true },
   { to: '/settings', label: 'Paramètres', icon: Settings },
 ];
 
 export default function Sidebar() {
   return (
     <aside className="w-[240px] shrink-0 h-full border-r border-bg-border bg-bg-soft/80 glass flex flex-col">
-      <div className="px-5 pt-6 pb-4">
-        <div className="flex items-center gap-3">
-          <img
-            src={logoUrl}
-            alt="Pantheon"
-            className="w-10 h-10 rounded-xl shadow-neon ring-1 ring-accent/30"
-            draggable={false}
-          />
-          <div>
-            <div className="font-extrabold tracking-tight text-text leading-none">
-              Pan<span className="gradient-text">theon</span>
-            </div>
-            <div className="text-[10px] uppercase text-text-dim tracking-[0.18em] mt-0.5">
-              Cyber Toolkit Pro
-            </div>
-          </div>
+      <div className="px-5 pt-6 pb-4 flex flex-col items-center text-center">
+        <AppLogo size={112} className="mb-4" />
+        <div className="font-extrabold tracking-tight text-text leading-none text-lg">
+          Pan<span className="gradient-text">theon</span>
+        </div>
+        <div className="text-[10px] uppercase text-text-dim tracking-[0.18em] mt-1">
+          Cyber Toolkit Pro
         </div>
       </div>
 
-      <nav className="flex-1 px-3 pb-4 space-y-0.5 overflow-y-auto">
+      <nav className="flex-1 px-3 pb-4 space-y-0.5 overflow-y-auto min-h-0">
         {categories.map((it, i) => {
           if ('divider' in it) return <div key={i} className="my-2 h-px bg-bg-border" />;
           const Icon = it.icon!;
@@ -85,7 +78,7 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <div className="px-4 py-3 border-t border-bg-border text-[11px] text-text-dim">
+      <div className="px-4 py-3 border-t border-bg-border text-[11px] text-text-dim shrink-0">
         <div className="flex items-center justify-between">
           <span>Pantheon v1.0</span>
           <span className="badge-green">SEC</span>

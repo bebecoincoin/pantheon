@@ -4,13 +4,17 @@
 
 # Pantheon
 
-**Boîte à outils cybersécurité professionnelle — Windows & Linux**
+**Boîte à outils cybersécurité professionnelle — Linux**
 
 [![License: MIT](LICENSE)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-green)](https://github.com/bebecoincoin/Pantheon)
+[![Release](https://img.shields.io/github/v/release/bebecoincoin/pantheon)](https://github.com/bebecoincoin/pantheon/releases)
+[![Platform](https://img.shields.io/badge/Platform-Linux-green)](https://github.com/bebecoincoin/pantheon)
 [![Electron](https://img.shields.io/badge/Electron-33-47848F)](https://www.electronjs.org/)
+[![Site web](https://img.shields.io/badge/Site-pantheon--d58.pages.dev-00ff88)](https://pantheon-d58.pages.dev/)
 
-**Site :** [pantheon-cyber.pages.dev](https://pantheon-cyber.pages.dev) · [GitHub](https://github.com/bebecoincoin/Pantheon) · [Releases](https://github.com/bebecoincoin/Pantheon/releases)
+**Site officiel :** [https://pantheon-d58.pages.dev/](https://pantheon-d58.pages.dev/)
+
+[Site web](https://pantheon-d58.pages.dev/) · [Télécharger](#téléchargement) · [Installation](#installation) · [Code source](#code-source)
 
 </div>
 
@@ -23,38 +27,68 @@
 | Module | Outils |
 |--------|--------|
 | **Hardware** | CPU, RAM, GPU, disques, USB, PCI, DMI, capteurs |
-| **Image Lab** | Upload image → stégano, LSB, entropie, EXIF, binwalk |
+| **Image Lab** | Upload image → stégano, LSB, entropie, EXIF, binwalk, strings |
 | **OSINT** | IP/GeoIP, WHOIS, DNS, crt.sh, email/MX, MAC OUI |
 | **Réseau** | Scan ports, ping, traceroute, CIDR |
 | **Web / Crypto** | Headers, SSL, JWT, hash, Base64, UUID |
 | **Forensics** | Hex dump, strings, metadata, logs |
 | **Outils rapides** | IP publique, timestamp, User-Agent, mots de passe |
 
-> Pas de rapports HTML — résultats dans l'app + export TXT. Usage **légal uniquement**.
+> Pas de rapports HTML — résultats dans l'app + export TXT. Usage **légal uniquement** sur systèmes autorisés.
 
 ---
 
 ## Téléchargement
 
+Page de téléchargement : **[pantheon-d58.pages.dev](https://pantheon-d58.pages.dev/)**
+
+Binaires sur **[GitHub Releases](https://github.com/bebecoincoin/pantheon/releases)** (v1.0.0) :
+
 | Plateforme | Fichier |
 |------------|---------|
-| **Linux** | [Pantheon-1.0.0.AppImage](https://github.com/bebecoincoin/Pantheon/releases/download/v1.0.0/Pantheon-1.0.0.AppImage) |
-| **Windows** | [Pantheon-Windows-1.0.0.zip](https://github.com/bebecoincoin/Pantheon/releases/download/v1.0.0/Pantheon-Windows-1.0.0.zip) |
+| **Linux** | [Pantheon-1.0.0.AppImage](https://github.com/bebecoincoin/pantheon/releases/download/v1.0.0/Pantheon-1.0.0.AppImage) |
+| **Source** | [Code ZIP](https://github.com/bebecoincoin/pantheon/archive/refs/tags/v1.0.0.zip) ou `git clone` |
 
 ---
 
-## Installation & développement
+## Installation
+
+### Linux — AppImage (rapide)
 
 ```bash
-git clone https://github.com/bebecoincoin/Pantheon.git
-cd Pantheon
+wget -O Pantheon-1.0.0.AppImage \
+  https://github.com/bebecoincoin/pantheon/releases/download/v1.0.0/Pantheon-1.0.0.AppImage
+chmod +x Pantheon-1.0.0.AppImage
+./Pantheon-1.0.0.AppImage
+```
+
+### Linux — Menu Activités (icône dans le lanceur)
+
+```bash
+git clone https://github.com/bebecoincoin/pantheon.git
+cd pantheon
+# après avoir téléchargé l'AppImage dans ce dossier :
+./scripts/install-linux.sh ./Pantheon-1.0.0.AppImage
+```
+
+---
+
+## Code source
+
+```bash
+git clone https://github.com/bebecoincoin/pantheon.git
+cd pantheon
 npm install
 npm run dev
 ```
 
+L'app s'ouvre en mode développement (Vite + Electron).
+
+### Build AppImage
+
 ```bash
-# Build AppImage
 npm run package:linux
+# → release/Pantheon-1.0.0.AppImage
 ```
 
 ### Outils système recommandés (Fedora)
@@ -67,28 +101,72 @@ sudo dnf install -y whois bind-utils curl openssl binutils file usbutils pciutil
 
 ## Site web
 
-Le dossier `website/` contient la page de téléchargement. Déployez sur Cloudflare Pages :
+Le dossier `website/` contient la page vitrine (téléchargement, installation, créateur).
+
+**URL en production :** [https://pantheon-d58.pages.dev/](https://pantheon-d58.pages.dev/)
+
+### Prévisualiser en local
 
 ```bash
-# Root directory: website/
-# Build command: (aucun)
+./scripts/serve-site.sh
+# → http://localhost:8080
 ```
+
+### Déployer sur Cloudflare Pages
+
+1. Connecter le repo [github.com/bebecoincoin/pantheon](https://github.com/bebecoincoin/pantheon)
+2. **Root directory :** `website/`
+3. **Build command :** *(aucun)*
+4. **Output directory :** `/`
+
+Ou via Wrangler :
+
+```bash
+./scripts/deploy-pages.sh
+```
+
+Les liens de téléchargement sont centralisés dans `website/config.js` (AppImage GitHub Releases).
 
 ---
 
 ## Structure
 
 ```
-Pantheon/
+pantheon/
 ├── electron/       # Backend (hardware, OSINT, image analysis…)
 ├── src/            # Interface React
-├── website/        # Site de téléchargement
+├── website/        # Site vitrine (Cloudflare Pages)
+├── scripts/        # install-linux.sh, serve-site, deploy-pages
 ├── legacy/         # Version Python CustomTkinter
-└── build/          # Icône app
+└── build/          # Icône application
+```
+
+Assets in-app : `src/assets/logo.png`, `src/assets/athena.gif`
+
+---
+
+## Publier sur GitHub
+
+```bash
+# Push code + tag
+./scripts/publish-github.sh
+
+# Uploader l'AppImage sur Releases (si gh CLI installé)
+gh release upload v1.0.0 release/Pantheon-1.0.0.AppImage --clobber
 ```
 
 ---
 
-## Auteur
+## Licence
 
-**Athena** — MIT License
+[MIT](LICENSE) — Athena, 2026
+
+**Disclaimer :** outils à usage éducatif et professionnel. L'utilisateur est responsable de l'usage conforme à la loi.
+
+---
+
+<div align="center">
+
+[Site](https://pantheon-d58.pages.dev/) · [Releases](https://github.com/bebecoincoin/pantheon/releases) · [Code](https://github.com/bebecoincoin/pantheon)
+
+</div>

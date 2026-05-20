@@ -1,0 +1,33 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Cloudflare Pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy website --project-name=pantheon-d58
+        continue-on-error: true
+
+      - name: Deploy skipped notice
+        if: failure()
+        run: |
+          echo "Cloudflare secrets missing — deploy via dashboard or ./scripts/deploy-pages.sh"
+          echo "Site: https://pantheon-d58.pages.dev/"

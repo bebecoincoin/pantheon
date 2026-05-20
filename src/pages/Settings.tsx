@@ -38,7 +38,7 @@ export default function Settings() {
           <button
             type="button"
             className="btn-ghost"
-            onClick={() => window.pantheon.app.openExternal('https://github.com/bebecoincoin/Pantheon')}
+            onClick={() => window.pantheon.app.openExternal('https://github.com/bebecoincoin/pantheon')}
           >
             <ExternalLink size={16} />
             GitHub

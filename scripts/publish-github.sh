@@ -23,5 +23,6 @@ else
   echo "Installez gh CLI ou uploadez manuellement release/Pantheon-1.0.0.AppImage sur GitHub Releases."
 fi
 
-echo "==> Site web: déployez le dossier website/ sur Cloudflare Pages (root: website/)"
-echo "    Repo: https://github.com/bebecoincoin/Pantheon"
+echo "==> Site web: https://pantheon-d58.pages.dev/"
+echo "    Deploy: ./scripts/deploy-pages.sh  (ou push main → Cloudflare auto)"
+echo "    Repo: https://github.com/bebecoincoin/pantheon"

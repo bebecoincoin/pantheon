@@ -6,6 +6,7 @@ import ImageLab from './pages/ImageLab';
 import QuickTools from './pages/QuickTools';
 import CategoryPage from './pages/CategoryPage';
 import Settings from './pages/Settings';
+import Creator from './pages/Creator';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="quick-tools" element={<QuickTools />} />
           <Route path="category/:id" element={<CategoryPage />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="creator" element={<Creator />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
